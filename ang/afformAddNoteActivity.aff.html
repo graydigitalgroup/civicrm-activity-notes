@@ -2,11 +2,9 @@
   <af-entity data="{source_contact_id: 'user_contact_id', 'activity_type_id:name': 'Note', 'status_id:name': 'Completed'}"
              type="Activity" name="Activity1" label="Note" actions="{create: true, update: true}" security="FBAC" url-autofill="1" />
   <fieldset af-fieldset="Activity1" class="af-container" af-title="Add Note">
-    <!-- The note is about the contact it was opened for; prefilled from the
-         URL (target_contact_id) and kept hidden rather than shown as a picker. -->
-    <div class="hiddenElement" style="display:none">
-      <af-field name="target_contact_id" />
-    </div>
+    <!-- Generic standalone form: staff pick the contact. (A consumer that opens
+         this for a known contact can prefill target_contact_id from the URL.) -->
+    <af-field name="target_contact_id" defn="{label: 'Contact'}" />
     <activitynotes-template-picker></activitynotes-template-picker>
     <af-field name="subject" />
     <af-field name="activity_date_time" defn="{afform_default: 'now'}" />
