@@ -1,0 +1,12 @@
+<af-form ctrl="afform">
+  <af-entity data="{source_contact_id: 'user_contact_id', 'activity_type_id:name': 'Note', 'status_id:name': 'Completed'}"
+             type="Activity" name="Activity1" label="Note" actions="{create: true, update: true}" security="FBAC" url-autofill="1" />
+  <fieldset af-fieldset="Activity1" class="af-container" af-title="Add Note">
+    <af-field name="target_contact_id" defn="{label: 'Contact', input_attrs: {multiple: false}}" />
+    <activitynotes-template-picker></activitynotes-template-picker>
+    <af-field name="subject" />
+    <af-field name="activity_date_time" defn="{afform_default: 'now'}" />
+    <af-field name="details" defn="{input_type: 'RichTextEditor'}" />
+  </fieldset>
+  <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()" ng-if="afform.showSubmitButton">{{:: ts('Save Note') }}</button>
+</af-form>
