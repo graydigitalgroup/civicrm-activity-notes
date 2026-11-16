@@ -1,0 +1,12 @@
+<af-form ctrl="afform">
+  <af-entity type="ActivityTemplate" name="ActivityTemplate1" label="Activity Template"
+             actions="{create: true, update: true}" security="FBAC" url-autofill="1" />
+  <fieldset af-fieldset="ActivityTemplate1" class="af-container" af-title="Activity Template">
+    <af-field name="title" />
+    <af-field name="subject" defn="{help_pre: 'May contain tokens, e.g. {contact.first_name}.'}" />
+    <af-field name="body" defn="{input_type: 'RichTextEditor', help_pre: 'Loaded into the note. Tokens resolve on save.'}" />
+    <af-field name="is_active" defn="{afform_default: '1'}" />
+    <af-field name="weight" defn="{afform_default: '1'}" />
+  </fieldset>
+  <button class="af-button btn btn-primary" crm-icon="fa-save" ng-click="afform.submit()" ng-if="afform.showSubmitButton">{{:: ts('Save') }}</button>
+</af-form>

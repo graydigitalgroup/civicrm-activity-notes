@@ -64,5 +64,10 @@ return [
     ],
   ],
   'getIndices' => fn() => [],
-  'getPaths' => fn() => [],
+  // SearchKit entity-action links (add/update) on the admin list resolve to the
+  // afformEditActivityTemplate form via these paths.
+  'getPaths' => fn() => [
+    'add' => 'civicrm/activity-template/edit?reset=1',
+    'update' => 'civicrm/activity-template/edit?reset=1#?ActivityTemplate1=[id]',
+  ],
 ];
