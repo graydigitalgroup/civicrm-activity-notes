@@ -14,4 +14,6 @@ return [
   'permission' => ['administer CiviCRM'],
   'permission_operator' => 'AND',
   'redirect' => NULL,
+  'confirmation_type' => 'show_confirmation_message',
+  'confirmation_message' => E::ts('Template saved.'),
 ];

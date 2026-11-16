@@ -16,4 +16,6 @@ return [
   'permission' => ['access CiviCRM'],
   'permission_operator' => 'AND',
   'requires' => ['crmActivitynotes'],
+  'confirmation_type' => 'show_confirmation_message',
+  'confirmation_message' => E::ts('Note added.'),
 ];

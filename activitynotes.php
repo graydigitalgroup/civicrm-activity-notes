@@ -35,6 +35,31 @@ function activitynotes_civicrm_enable(): void {
 }
 
 /**
+ * Implements hook_civicrm_summaryActions().
+ *
+ * Adds "Add Note" to a contact's Actions menu (alongside Email, Print, etc.),
+ * opening the note-entry afform in a popup with the contact pre-selected.
+ *
+ * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_summaryActions
+ */
+function activitynotes_civicrm_summaryActions(&$actions, $contactID): void {
+  $actions['activitynotes_add_note'] = [
+    'title' => E::ts('New Note'),
+    'weight' => 5,
+    'ref' => 'add-note-activity',
+    'key' => 'add-note-activity',
+    'class' => 'medium-popup',
+    'href' => CRM_Utils_System::url(
+      'civicrm/note-activity/add',
+      'reset=1',
+      FALSE,
+      '?target_contact_id=' . (int) $contactID
+    ),
+    'permissions' => ['access CiviCRM'],
+  ];
+}
+
+/**
  * Implements hook_civicrm_post().
  *
  * Resolve tokens (e.g. {contact.first_name}) in a Note activity's subject and
