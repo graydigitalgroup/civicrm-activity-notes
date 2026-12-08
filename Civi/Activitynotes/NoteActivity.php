@@ -36,6 +36,25 @@ class NoteActivity {
   }
 
   /**
+   * The server route of the "Add Note" form to open from the contact summary
+   * action, default 'civicrm/note-activity/add' (this extension's own afform).
+   *
+   * A consumer extension that ships its own note form - e.g. one that adds
+   * classification fields - can substitute it by subscribing to the
+   * 'civi.activitynotes.addNoteRoute' event and setting $event->route. The
+   * contact id and a context string are passed so the choice can depend on them.
+   */
+  public static function addFormRoute(?int $contactId = NULL, string $context = 'contact.summary'): string {
+    $event = \Civi\Core\Event\GenericHookEvent::create([
+      'route' => 'civicrm/note-activity/add',
+      'contactId' => $contactId,
+      'context' => $context,
+    ]);
+    \Civi::dispatcher()->dispatch('civi.activitynotes.addNoteRoute', $event);
+    return $event->route;
+  }
+
+  /**
    * The first target contact of an activity (who the note is about), or NULL.
    */
   public static function targetContactId(int $activityId): ?int {

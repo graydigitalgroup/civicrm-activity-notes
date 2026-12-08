@@ -32,6 +32,16 @@ class NoteActivity extends Generic\AbstractEntity {
       ->setCheckPermissions($checkPermissions);
   }
 
+  /**
+   * Return the insertable token list (grouped for a picker) for note text.
+   *
+   * @return Action\NoteActivity\GetTokens
+   */
+  public static function getTokens($checkPermissions = TRUE) {
+    return (new Action\NoteActivity\GetTokens(self::getEntityName(), __FUNCTION__))
+      ->setCheckPermissions($checkPermissions);
+  }
+
   public static function permissions() {
     return [
       'meta' => ['access CiviCRM'],

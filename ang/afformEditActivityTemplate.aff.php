@@ -13,6 +13,7 @@ return [
   'server_route' => 'civicrm/activity-template/edit',
   'permission' => ['administer CiviCRM'],
   'permission_operator' => 'AND',
+  'requires' => ['crmActivitynotes'],
   'redirect' => NULL,
   'confirmation_type' => 'show_confirmation_message',
   'confirmation_message' => E::ts('Template saved.'),

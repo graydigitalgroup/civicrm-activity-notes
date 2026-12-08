@@ -109,3 +109,56 @@ function activitynotes_civicrm_post($op, $objectName, $objectId, &$objectRef): v
   );
   unset($processing[$objectId]);
 }
+
+/**
+ * Optionally hide the core Notes tab on the contact summary.
+ *
+ * When notes are recorded as Note activities, the core civicrm_note tab is
+ * redundant; a site can switch it off with the
+ * activitynotes_hide_contact_notes_tab setting.
+ *
+ * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_tabset
+ */
+function activitynotes_civicrm_tabset($tabsetName, &$tabs, $context): void {
+  if ($tabsetName !== 'civicrm/contact/view') {
+    return;
+  }
+  if (!\Civi::settings()->get('activitynotes_hide_contact_notes_tab')) {
+    return;
+  }
+  foreach ($tabs as $key => $tab) {
+    if (($tab['id'] ?? NULL) === 'note') {
+      unset($tabs[$key]);
+    }
+  }
+}
+
+/**
+ * Optionally repoint the contact "Add Note" action at the Activity Notes form.
+ *
+ * The core action (key 'note') opens the civicrm_note add form. With the
+ * activitynotes_replace_contact_notes setting on, send it to the Activity
+ * Notes afform instead, pre-filling the contact it is about.
+ *
+ * @link https://docs.civicrm.org/dev/en/latest/hooks/hook_civicrm_summaryActions
+ */
+function activitynotes_civicrm_summaryActions(&$actions, $contactID): void {
+  if (!\Civi::settings()->get('activitynotes_replace_contact_notes')) {
+    return;
+  }
+  if (!isset($actions['note'])) {
+    return;
+  }
+  // The form route defaults to this extension's own afform, but a consumer can
+  // point it at its own note form (see NoteActivity::addFormRoute).
+  $route = \Civi\Activitynotes\NoteActivity::addFormRoute((int) $contactID);
+  // Afform prefills a popup's fields from the URL hash (see afCore.js popup
+  // mode), so pass the contact in the fragment, not the query string. The bare
+  // field name target_contact_id matches the af-field on the Add Note form.
+  $actions['note']['href'] = \CRM_Utils_System::url(
+    $route,
+    'reset=1',
+    FALSE,
+    '?target_contact_id=' . (int) $contactID
+  );
+}

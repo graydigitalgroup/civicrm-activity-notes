@@ -18,6 +18,17 @@
 
 <div class="form-group">
   <label for="activitynotes-add-note-details">{{:: ts('Note') }}</label>
+  <activitynotes-token-picker editor-id="activitynotes-add-note-details"></activitynotes-token-picker>
   <textarea id="activitynotes-add-note-details" crm-ui-richtext
     ng-model="values.details" ng-disabled="disabled"></textarea>
+</div>
+
+<div class="form-group">
+  <label for="activitynotes-add-note-visibility">{{:: ts('Visibility') }}</label>
+  <select id="activitynotes-add-note-visibility"
+    class="form-control"
+    ng-model="values.visibility"
+    ng-disabled="disabled"
+    ng-options="o.id as o.text for o in visibilityOptions">
+  </select>
 </div>

@@ -23,8 +23,11 @@
         CRM.alert(ts('No contacts selected.'), ts('Required'), 'error');
         return;
       }
+      var extra = {};
+      if (values.visibility) { extra['activitynotes_note.visibility'] = values.visibility; }
+
       ctrl.submitting = true;
-      activitynotesAddNote.createForContacts(ctrl.ids, values.subject, values.details, {}).then(function(created) {
+      activitynotesAddNote.createForContacts(ctrl.ids, values.subject, values.details, extra).then(function(created) {
         ctrl.submitting = false;
         var n = (created && created.length) || ctrl.ids.length;
         CRM.alert(ts('Added a note to %1 contact(s).', {1: n}), ts('Success'), 'success');

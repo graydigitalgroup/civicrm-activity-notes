@@ -4,6 +4,7 @@
   <fieldset af-fieldset="ActivityTemplate1" class="af-container" af-title="Activity Template">
     <af-field name="title" />
     <af-field name="subject" defn="{help_pre: 'May contain tokens, e.g. {contact.first_name}.'}" />
+    <activitynotes-token-picker></activitynotes-token-picker>
     <af-field name="body" defn="{input_type: 'RichTextEditor', help_pre: 'Loaded into the note. Tokens resolve on save.'}" />
     <af-field name="is_active" defn="{afform_default: '1'}" />
     <af-field name="weight" defn="{afform_default: '1'}" />

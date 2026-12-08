@@ -8,7 +8,9 @@
     <activitynotes-template-picker></activitynotes-template-picker>
     <af-field name="subject" />
     <af-field name="activity_date_time" defn="{afform_default: 'now'}" />
+    <activitynotes-token-picker></activitynotes-token-picker>
     <af-field name="details" defn="{input_type: 'RichTextEditor'}" />
+    <af-field name="activitynotes_note.visibility" defn="{afform_default: 'staff'}" />
   </fieldset>
   <button class="af-button btn btn-primary" crm-icon="fa-check" ng-click="afform.submit()" ng-if="afform.showSubmitButton">{{:: ts('Save Note') }}</button>
 </af-form>

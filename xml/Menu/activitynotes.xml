@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<menu>
+  <!-- Settings form. Fields are auto-built by CRM_Admin_Form_Generic from
+       settings whose settings_pages references 'activitynotes'. The Navigation
+       link (managed/Navigation_Activitynotes_Settings.mgd.php) points here. -->
+  <item>
+    <path>civicrm/admin/setting/activitynotes</path>
+    <page_callback>CRM_Activitynotes_Form_Settings</page_callback>
+    <title>Activity Notes Settings</title>
+    <access_arguments>administer CiviCRM</access_arguments>
+  </item>
+</menu>
