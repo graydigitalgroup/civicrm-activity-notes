@@ -8,6 +8,17 @@ namespace Civi\Activitynotes;
 class NoteActivity {
 
   /**
+   * When TRUE, the save-time token resolution (activitynotes_civicrm_post) is
+   * skipped. Bulk processes that write Note activities with literal, already-final
+   * text - e.g. a data import loading historical notes - set this so stored text is
+   * preserved verbatim and a TokenProcessor is not run per record. Off by default,
+   * so interactive note entry always resolves tokens.
+   *
+   * @var bool
+   */
+  public static $suppressTokenResolve = FALSE;
+
+  /**
    * The activity_type_id (option value) for the "Note" type, or NULL if the
    * managed option has not been created yet. Cached per-request.
    */

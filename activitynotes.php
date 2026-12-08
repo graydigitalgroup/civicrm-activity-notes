@@ -49,6 +49,9 @@ function activitynotes_civicrm_post($op, $objectName, $objectId, &$objectRef): v
   if ($objectName !== 'Activity' || !in_array($op, ['create', 'edit'], TRUE)) {
     return;
   }
+  if (\Civi\Activitynotes\NoteActivity::$suppressTokenResolve) {
+    return;
+  }
   $noteTypeId = \Civi\Activitynotes\NoteActivity::typeId();
   if (!$noteTypeId) {
     return;
@@ -79,18 +82,30 @@ function activitynotes_civicrm_post($op, $objectName, $objectId, &$objectRef): v
   }
   $newSubject = \Civi\Activitynotes\TokenResolver::resolve($current->subject, $contactId);
   $newDetails = \Civi\Activitynotes\TokenResolver::resolve($current->details, $contactId);
-  if ($newSubject === $current->subject && $newDetails === $current->details) {
+
+  // Only write the columns that actually changed. A column whose value is empty
+  // (NULL/'') has no tokens to resolve, so it never changes here - which keeps us
+  // from passing NULL to a String-typed query param (the DAO rejects that).
+  $sets = [];
+  $params = [];
+  $i = 1;
+  if ($newSubject !== $current->subject) {
+    $sets[] = "subject = %$i";
+    $params[$i++] = [(string) $newSubject, 'String'];
+  }
+  if ($newDetails !== $current->details) {
+    $sets[] = "details = %$i";
+    $params[$i++] = [(string) $newDetails, 'String'];
+  }
+  if (!$sets) {
     return;
   }
+  $params[$i] = [(int) $objectId, 'Integer'];
 
   $processing[$objectId] = TRUE;
   \CRM_Core_DAO::executeQuery(
-    'UPDATE civicrm_activity SET subject = %1, details = %2 WHERE id = %3',
-    [
-      1 => [$newSubject, 'String'],
-      2 => [$newDetails, 'String'],
-      3 => [(int) $objectId, 'Integer'],
-    ]
+    'UPDATE civicrm_activity SET ' . implode(', ', $sets) . " WHERE id = %$i",
+    $params
   );
   unset($processing[$objectId]);
 }

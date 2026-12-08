@@ -1,0 +1,20 @@
+<div id="bootstrap-theme">
+  <form ng-controller="crmSearchTaskActivitynotesAddNote as $ctrl">
+    <p>
+      <strong ng-if="$ctrl.ids.length">{{:: ts('Add a note to %count contact(s)', {count: $ctrl.ids.length}) }}</strong>
+    </p>
+
+    <activitynotes-add-note-fields values="values" disabled="$ctrl.submitting"></activitynotes-add-note-fields>
+
+    <div class="buttons text-right">
+      <button type="button" ng-click="$ctrl.cancel()" class="btn btn-danger" ng-disabled="$ctrl.submitting">
+        <i class="crm-i fa-times"></i>
+        {{:: ts('Cancel') }}
+      </button>
+      <button type="button" ng-click="$ctrl.submit()" class="btn btn-primary" ng-disabled="$ctrl.submitting">
+        <i class="crm-i fa-{{ $ctrl.submitting ? 'spin fa-spinner' : 'check' }}"></i>
+        {{:: ts('Add Note') }}
+      </button>
+    </div>
+  </form>
+</div>
